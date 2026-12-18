@@ -1,7 +1,14 @@
 # MMM-WiFiPassword
 Magic Mirror Module that displays your WiFi Network, Password, and QRCode so people who visit your house/business can connect easier. 
 
-Note that if you have special characters in your password, the QR code will not work.  This is because I haven't done the work required to escape the special characters properly. 
+Special characters (`\ ; , : "`) in the network name and password are escaped, so the QR code works with any password.
+
+### Changes in this fork
+- Special characters in network and password are escaped as the `WIFI:` QR format requires, and the string ends with `;;`.
+- Open networks (`authType: "NONE"`) no longer include a password in the QR code.
+- All CSS rules are scoped to the module, so it no longer changes images or `.text` elements in other modules.
+- Labels are translated (English and Norwegian Bokmål), and text is inserted as text, not HTML.
+- Tests: `npm test`. 
 
 ## Screenshot
 
